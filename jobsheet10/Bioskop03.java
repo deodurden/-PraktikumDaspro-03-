@@ -20,8 +20,10 @@ public class Bioskop03 {
         
         System.out.println(penonton.length);
 
-        for (int i = 0; i<penonton.length ; i++){
-            System.out.println("panjang baris ke-"+ (i+1) + ":" + penonton[i].length);
+        int i = 1;
+        for (String[] baris : penonton) {
+            System.out.println("Panjang baris ke-" + i + ": " + baris.length);
+            i++;
         }
         
     }

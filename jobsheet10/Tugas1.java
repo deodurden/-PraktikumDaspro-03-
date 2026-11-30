@@ -30,7 +30,7 @@ public class Tugas1 {
             }
 
             System.out.println("Responden ke-" + (i + 1)
-                    + ": " + totalPersiswa / survey[i].length);
+             + ": " + totalPersiswa / survey[i].length);
         }
 
         
@@ -44,7 +44,7 @@ public class Tugas1 {
             }
 
             System.out.println("Pertanyaan ke-" + (j + 1)
-                    + ": " + totalPertanyaan / 10);
+            + ": " + totalPertanyaan / 10);
         }
 
         sc.close();

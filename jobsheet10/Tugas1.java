@@ -9,7 +9,7 @@ public class Tugas1 {
 
         int survey[][] = new int[10][6];
 
-        // a. Menyimpan hasil survey
+        
         for (int i = 0; i < survey.length; i++) {
             System.out.println("Responden ke-" + (i + 1));
 
@@ -19,7 +19,7 @@ public class Tugas1 {
             }
         }
 
-        // b. Rata-rata setiap responden
+        
         System.out.println("\nRata-rata setiap responden");
 
         for (int i = 0; i < survey.length; i++) {
@@ -33,7 +33,7 @@ public class Tugas1 {
                     + ": " + totalPersiswa / survey[i].length);
         }
 
-        // c. Rata-rata setiap pertanyaan
+        
         System.out.println("\nRata-rata setiap pertanyaan");
 
         for (int j = 0; j < 6; j++) {

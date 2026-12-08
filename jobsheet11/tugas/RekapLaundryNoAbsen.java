@@ -1,58 +1,60 @@
-package jobsheet11;
+package jobsheet11.tugas;
+import java.util.Scanner;
 
+public class RekapLaundryNoAbsen {
 
-public class RekapLaundry03 {
+    static Scanner input = new Scanner(System.in);
 
-    static String[] layanan = {
-        "Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"
-    };
+    
+    static void inputLayanan(String[] layanan, int[] harga) {
+        for (int i = 0; i < layanan.length; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = input.nextLine();
 
-    static int[] harga = {6000, 8000, 5000, 12000};
+            System.out.print("Harga per kg: Rp ");
+            harga[i] = input.nextInt();
+            input.nextLine();
+        }
+    }
 
-    static String[] hari = {
-        "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"
-    };
-
-    // Mengisi data berat cucian sesuai tabel soal
-    static void inputData(int[][] data) {
-        int[][] dataAwal = {
-            {12, 15, 10, 18, 20, 25},
-            {20, 18, 22, 15, 30, 35},
-            {8, 5, 10, 7, 6, 12},
-            {3, 6, 2, 5, 8, 10}
-        };
+    
+    static void inputData(int[][] data, String[] layanan) {
+        System.out.println("\n========== INPUT BERAT CUCIAN ==========");
 
         for (int i = 0; i < data.length; i++) {
+            System.out.println("\nLayanan: " + layanan[i]);
+
             for (int j = 0; j < data[i].length; j++) {
-                data[i][j] = dataAwal[i][j];
+                System.out.print("Berat Hari ke-" + (j + 1) + ": ");
+                data[i][j] = input.nextInt();
             }
         }
     }
 
-    // Menampilkan seluruh data dalam bentuk tabel
-    static void tampilData(int[][] data) {
+    
+    static void tampilData(int[][] data, String[] layanan) {
         System.out.println("\n========== REKAP BERAT CUCIAN ==========");
 
-        System.out.printf("%-16s", "Layanan");
+        System.out.printf("%-20s", "Layanan");
 
-        for (int j = 0; j < hari.length; j++) {
-            System.out.printf("%8s", hari[j]);
+        for (int j = 0; j < data[0].length; j++) {
+            System.out.printf("%12s", "Hari ke-" + (j + 1));
         }
 
         System.out.println();
 
         for (int i = 0; i < data.length; i++) {
-            System.out.printf("%-16s", layanan[i]);
+            System.out.printf("%-20s", layanan[i]);
 
             for (int j = 0; j < data[i].length; j++) {
-                System.out.printf("%8d", data[i][j]);
+                System.out.printf("%12d", data[i][j]);
             }
 
             System.out.println();
         }
     }
 
-    // Menghitung total berat satu layanan selama 6 hari
+    
     static int totalPerLayanan(int[][] data, int idxLayanan) {
         int total = 0;
 
@@ -63,8 +65,8 @@ public class RekapLaundry03 {
         return total;
     }
 
-    // Menampilkan layanan dengan total berat tertinggi
-    static void layananTerbanyak(int[][] data) {
+    
+    static void layananTerbanyak(int[][] data, String[] layanan) {
         int indeksTerbesar = 0;
         int totalTerbesar = totalPerLayanan(data, 0);
 
@@ -78,21 +80,21 @@ public class RekapLaundry03 {
         }
 
         System.out.println("\n========== LAYANAN TERBANYAK ==========");
-        System.out.println("Nama layanan : " + layanan[indeksTerbesar]);
-        System.out.println("Total berat  : " + totalTerbesar + " kg");
+        System.out.println("Nama layanan: " + layanan[indeksTerbesar]);
+        System.out.println("Total berat : " + totalTerbesar + " kg");
     }
 
-    // Mengembalikan indeks hari dengan total cucian terbesar
+    
     static int hariTersibuk(int[][] data) {
         int indeksHari = 0;
         int totalTerbesar = 0;
 
-        // Menghitung total cucian pada hari pertama
+        
         for (int i = 0; i < data.length; i++) {
             totalTerbesar += data[i][0];
         }
 
-        // Membandingkan dengan hari berikutnya
+        
         for (int j = 1; j < data[0].length; j++) {
             int totalHari = 0;
 
@@ -109,8 +111,8 @@ public class RekapLaundry03 {
         return indeksHari;
     }
 
-    // Menghitung pendapatan setiap layanan dan total pendapatan
-    static void tampilPendapatan(int[][] data) {
+    
+    static void tampilPendapatan(int[][] data, String[] layanan, int[] harga) {
         int totalPendapatan = 0;
 
         System.out.println("\n========== PENDAPATAN LAUNDRY ==========");
@@ -119,7 +121,7 @@ public class RekapLaundry03 {
             int totalBerat = totalPerLayanan(data, i);
             int pendapatan = totalBerat * harga[i];
 
-            System.out.println(layanan[i] + " : Rp " + pendapatan);
+            System.out.println(layanan[i] + ": Rp " + pendapatan);
 
             totalPendapatan += pendapatan;
         }
@@ -129,27 +131,41 @@ public class RekapLaundry03 {
     }
 
     public static void main(String[] args) {
-        int[][] data = new int[layanan.length][hari.length];
 
-        inputData(data);
-        tampilData(data);
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = input.nextInt();
+
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = input.nextInt();
+        input.nextLine();
+
+        
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+        int[][] data = new int[jumlahLayanan][jumlahHari];
+
+        inputLayanan(layanan, harga);
+        inputData(data, layanan);
+
+        tampilData(data, layanan);
 
         System.out.println("\n========== TOTAL BERAT PER LAYANAN ==========");
 
-        for (int i = 0; i < layanan.length; i++) {
+        for (int i = 0; i < jumlahLayanan; i++) {
             System.out.println(
-                layanan[i] + " : " + totalPerLayanan(data, i) + " kg"
+                layanan[i] + ": " + totalPerLayanan(data, i) + " kg"
             );
         }
 
-        layananTerbanyak(data);
+        layananTerbanyak(data, layanan);
 
-        int indeksHari = hariTersibuk(data);
+        int indeks = hariTersibuk(data);
 
         System.out.println("\n========== HARI TERSIBUK ==========");
-        System.out.println("Hari: " + hari[indeksHari]);
+        System.out.println("Hari ke-" + (indeks + 1));
 
-        tampilPendapatan(data);
+        tampilPendapatan(data, layanan, harga);
+
+        input.close();
     }
 }
-

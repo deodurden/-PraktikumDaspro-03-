@@ -1,4 +1,4 @@
-package jobsheet11;
+package jobsheet11.tugas;
 
 
 import java.util.Scanner;
